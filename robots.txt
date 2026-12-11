@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /login.html
+Allow: /google038467678f4bbcbf.html
+Disallow: /dashboard.html
+Disallow: /loans.html
+Disallow: /history.html
+Disallow: /profile.html
+Disallow: /index.html
+
+Sitemap: https://suvarnsetu.netlify.app/sitemap.xml
