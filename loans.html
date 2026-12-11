@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+
+<html class="auth-booting" lang="gu">
+<head>
+<script>
+try{if(sessionStorage.getItem("dilms_current_user"))document.documentElement.classList.add("auth-cached")}catch(_){ }
+</script>
+
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta name="robots" content="noindex,nofollow"/>
+<title>Digital Interest &amp; Loan Management System</title>
+<link href="manifest.json" rel="manifest"/>
+<script src="js/version.js?v=14.1.0"></script>
+<link href="css/style.css?v=14.1.0" rel="stylesheet"/>
+<link href="css/urban.css?v=14.1.0" rel="stylesheet"/><link href="css/final.css?v=14.1.0" rel="stylesheet"/>
+<style id="authBootStyle">
+html.auth-booting body{overflow:hidden}
+html.auth-booting body>*:not(#authBootOverlay){visibility:hidden!important}
+#authBootOverlay{position:fixed;inset:0;z-index:999999;display:grid;place-items:center;background:#f7f8f2;color:#263b12;font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+#authBootOverlay .auth-boot-card{display:flex;align-items:center;gap:12px;padding:14px 18px;border:1px solid rgba(38,59,18,.12);border-radius:18px;background:rgba(255,255,255,.88);box-shadow:0 16px 50px rgba(38,59,18,.08)}
+#authBootOverlay .auth-boot-dot{width:10px;height:10px;border-radius:50%;background:#8fb93e;box-shadow:0 0 0 0 rgba(143,185,62,.35);animation:authPulse 1.2s infinite}
+#authBootOverlay b{font-size:13px;letter-spacing:.04em}#authBootOverlay small{display:block;margin-top:2px;font-size:11px;opacity:.65}
+
+html.auth-cached.auth-booting body{overflow:auto!important}
+html.auth-cached.auth-booting body>*:not(#authBootOverlay){visibility:visible!important}
+html.auth-cached #authBootOverlay{display:none!important}
+@keyframes authPulse{70%{box-shadow:0 0 0 10px rgba(143,185,62,0)}100%{box-shadow:0 0 0 0 rgba(143,185,62,0)}}
+</style>
+</head>
+<body data-page="loans" data-protected="true">
+<div id="authBootOverlay" aria-live="polite"><div class="auth-boot-card"><span class="auth-boot-dot"></span><div><b>SuvarnSetu</b><small>Opening secure workspace…</small></div></div></div>
+<header class="topbar no-print">
+<div class="brand"><svg aria-hidden="true" class="su-logo" viewbox="0 0 60 60"><defs><lineargradient id="suMetal" x2="1" y2="1"><stop stop-color="#f6ffd9"></stop><stop offset=".35" stop-color="#baeb5b"></stop><stop offset=".6" stop-color="#678c30"></stop><stop offset="1" stop-color="#e6ffaf"></stop></lineargradient></defs><rect fill="#0f1604" height="56" rx="16" width="56" x="2" y="2"></rect><path d="M42 18C33 8 15 14 17 25C19 34 43 27 43 39C43 49 23 52 15 40M39 13L45 19L39 25M21 35L15 41L21 47" fill="none" stroke="url(#suMetal)" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.8"></path><path d="M30 8L33 12L30 16L27 12Z" fill="#eaffbc"></path></svg><div><span class="su-word">Suvarn<i>Setu.</i></span><small>THE ART OF LEDGER</small></div></div>
+<nav class="main-nav">
+<a data-i18n="dashboard" data-icon="⌂" href="dashboard.html">Dashboard</a><a href="loans.html">Loans</a><a data-i18n="calculator" data-icon="＋" href="index.html">Calculator</a><a data-i18n="history" data-icon="≋" href="history.html">History</a><a data-i18n="profile" data-icon="◎" href="profile.html">Profile</a></nav>
+<div class="toolbar">
+<div class="language-shell"><select aria-label="Language" class="lang-select">
+<option value="gu">ગુજરાતી</option>
+<option value="hi">हिंदी</option>
+<option value="en">English</option>
+</select></div>
+<button class="js-logout" data-i18n="logout" type="button">Logout</button>
+</div>
+</header>
+<main class="container"><h1 class="su-page-title">Customer Ledger.</h1><section class="card"><h2>Loan workspace</h2><p id="loanStats"></p><label>Report month <input id="reportMonth" type="month"/></label><p>Interest received: <strong id="reportValue"></strong></p><button id="export">Export CSV</button><label>Restore backup<input accept=".json" id="restore" type="file"/></label><button id="backup">Download business backup</button></section><section class="card"><h2>Business control</h2><label>Report period (YYYY, YYYY-MM or YYYY-MM-DD; blank for all)<input id="businessPeriod" placeholder="YYYY-MM"/></label><div class="stats-grid" id="businessSummary"></div><h3>Interest dates and reminders</h3><div class="loan-table-wrap"><table class="data-table responsive-loan-table"><thead><tr><th>Loan</th><th>Customer</th><th>Jewellery</th><th>Interest starts from</th><th>Next interest date</th><th>Reminder</th></tr></thead><tbody id="businessRows"></tbody></table></div></section><section class="card"><h2>New secured loan</h2><form class="loan-grid" id="loanForm"><label>Customer name<input name="name" required=""/></label><label>Mobile<input name="mobile" required=""/></label><label>Jewellery description<input name="item" required=""/></label><label>Weight (grams)<input min="0" name="weight" required="" step=".001" type="number"/></label><label>Principal (₹)<input min=".01" name="principal" required="" step=".01" type="number"/></label><label>Monthly rate (%)<input max="100" min="0" name="rate" required="" step=".01" type="number" value="3"/></label><label>Loan date<input id="loanDate" inputmode="numeric" maxlength="10" name="date" placeholder="DD/MM/YYYY" required="" type="text"/></label><label>Jewellery photo<input accept="image/*" id="photo" type="file"/></label><button type="submit">Save loan</button></form><p>Simple interest. Payments clear accrued interest first, then principal. Interest restarts from the paid-through date. Annual reminders are scheduled locally; WhatsApp sending requires manual confirmation.</p><p id="loanMessage" role="status"></p></section><section class="card"><h2>Customer ledger</h2><input id="loanSearch" placeholder="Search name, mobile or jewellery"/><div class="loan-table-wrap"><table class="data-table responsive-loan-table"><thead><tr><th>Customer</th><th>Jewellery</th><th>Original deposit date</th><th>Interest starts from</th><th>Principal due</th><th>Interest due</th><th>Updated date</th><th>Status</th><th>Actions</th></tr></thead><tbody id="loanRows"></tbody></table></div><div id="ledger"></div><section aria-live="polite" class="loan-quote" hidden="" id="loanQuote"><h2>Interest calculation</h2><h3 id="quoteCustomer"></h3><p id="quoteDates"></p><div class="loan-grid"><div>Original principal<strong id="quoteOriginal"></strong></div><div>Monthly rate<strong id="quoteRate"></strong></div><div>Chargeable duration<strong id="quoteDuration"></strong></div><div>Outstanding principal<strong id="quotePrincipal"></strong></div><div>Interest due<strong id="quoteInterest"></strong></div><div>Total payable<strong id="quoteTotal"></strong></div></div><p>Calculated as of today, including recorded payments. Viewing does not record a payment or close the loan.</p><button id="closeQuote" type="button">Close calculation</button></section></section><section class="card"><form hidden="" id="paymentForm"><h2>Record payment</h2><input id="paymentId" type="hidden"/><label>Payment date<input id="paymentDate" inputmode="numeric" maxlength="10" placeholder="DD/MM/YYYY" required="" type="text"/></label><label>Amount<input id="paymentAmount" min=".01" required="" step=".01" type="number"/></label><button id="quote" type="button">Fill full settlement</button><button type="submit">Record payment</button></form></section></main><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0" crossorigin="anonymous"></script>
+<script src="js/supabase-config.js?v=14.1.0"></script>
+<script src="js/cloud.js?v=14.1.0"></script>
+<script src="js/storage.js?v=14.1.0"></script>
+<script src="js/validation.js?v=14.1.0"></script>
+<script src="js/auth.js?v=14.1.0"></script>
+<script src="js/receipt.js?v=14.1.0"></script>
+<script src="js/visual.js?v=14.1.1"></script>
+<script src="js/loans.js?v=14.1.0"></script><script src="js/locale12.js?v=14.1.0"></script><script>document.addEventListener("DOMContentLoaded",()=>{const sync=()=>document.querySelectorAll(".responsive-loan-table").forEach(t=>{const h=t.tHead.rows[0].cells;for(const r of t.tBodies[0].rows)for(const c of r.cells){const v=h[c.cellIndex]?.textContent||"";if(c.dataset.label!==v)c.dataset.label=v;}});const o=new MutationObserver(sync);document.querySelectorAll(".responsive-loan-table").forEach(t=>o.observe(t,{childList:true,subtree:true,characterData:true}));sync();});</script><script src="js/urban.js?v=14.1.0"></script><script src="js/final.js?v=14.1.0"></script></body>
+</html>
