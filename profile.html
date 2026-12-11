@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+
+<html class="auth-booting" lang="gu">
+<head>
+<script>
+try{if(sessionStorage.getItem("dilms_current_user"))document.documentElement.classList.add("auth-cached")}catch(_){ }
+</script>
+
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta name="robots" content="noindex,nofollow"/>
+<title>Digital Interest &amp; Loan Management System</title>
+<link href="manifest.json" rel="manifest"/>
+<script src="js/version.js?v=14.1.0"></script>
+<link href="css/style.css?v=14.1.0" rel="stylesheet"/>
+<link href="css/urban.css?v=14.1.0" rel="stylesheet"/><link href="css/final.css?v=14.1.0" rel="stylesheet"/>
+<style id="authBootStyle">
+html.auth-booting body{overflow:hidden}
+html.auth-booting body>*:not(#authBootOverlay){visibility:hidden!important}
+#authBootOverlay{position:fixed;inset:0;z-index:999999;display:grid;place-items:center;background:#f7f8f2;color:#263b12;font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+#authBootOverlay .auth-boot-card{display:flex;align-items:center;gap:12px;padding:14px 18px;border:1px solid rgba(38,59,18,.12);border-radius:18px;background:rgba(255,255,255,.88);box-shadow:0 16px 50px rgba(38,59,18,.08)}
+#authBootOverlay .auth-boot-dot{width:10px;height:10px;border-radius:50%;background:#8fb93e;box-shadow:0 0 0 0 rgba(143,185,62,.35);animation:authPulse 1.2s infinite}
+#authBootOverlay b{font-size:13px;letter-spacing:.04em}#authBootOverlay small{display:block;margin-top:2px;font-size:11px;opacity:.65}
+
+html.auth-cached.auth-booting body{overflow:auto!important}
+html.auth-cached.auth-booting body>*:not(#authBootOverlay){visibility:visible!important}
+html.auth-cached #authBootOverlay{display:none!important}
+@keyframes authPulse{70%{box-shadow:0 0 0 10px rgba(143,185,62,0)}100%{box-shadow:0 0 0 0 rgba(143,185,62,0)}}
+</style>
+</head>
+<body data-page="profile" data-protected="true">
+<div id="authBootOverlay" aria-live="polite"><div class="auth-boot-card"><span class="auth-boot-dot"></span><div><b>SuvarnSetu</b><small>Opening secure workspace…</small></div></div></div>
+<header class="topbar no-print">
+<div class="brand"><svg aria-hidden="true" class="su-logo" viewbox="0 0 60 60"><defs><lineargradient id="suMetal" x2="1" y2="1"><stop stop-color="#f6ffd9"></stop><stop offset=".35" stop-color="#baeb5b"></stop><stop offset=".6" stop-color="#678c30"></stop><stop offset="1" stop-color="#e6ffaf"></stop></lineargradient></defs><rect fill="#0f1604" height="56" rx="16" width="56" x="2" y="2"></rect><path d="M42 18C33 8 15 14 17 25C19 34 43 27 43 39C43 49 23 52 15 40M39 13L45 19L39 25M21 35L15 41L21 47" fill="none" stroke="url(#suMetal)" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.8"></path><path d="M30 8L33 12L30 16L27 12Z" fill="#eaffbc"></path></svg><div><span class="su-word">Suvarn<i>Setu.</i></span><small>THE ART OF LEDGER</small></div></div>
+<nav class="main-nav">
+<a data-i18n="dashboard" data-icon="⌂" href="dashboard.html">Dashboard</a><a href="loans.html">Loans</a><a data-i18n="calculator" data-icon="＋" href="index.html">Calculator</a><a data-i18n="history" data-icon="≋" href="history.html">History</a><a data-i18n="profile" data-icon="◎" href="profile.html">Profile</a></nav>
+<div class="toolbar">
+<div class="language-shell"><select aria-label="Language" class="lang-select">
+<option value="gu">ગુજરાતી</option>
+<option value="hi">हिंदी</option>
+<option value="en">English</option>
+</select></div>
+<button class="js-logout" data-i18n="logout" type="button">Logout</button>
+</div>
+</header>
+<main class="container"><div class="page-heading no-print"><div><span class="eyebrow">WORKSPACE / 04</span><h1>Your Workspace.</h1></div></div>
+<section class="card profile-studio">
+<form class="form-grid profile-fields" id="profileForm">
+
+<label data-i18n="shop_name">Shop Name</label>
+<input id="profileShopName" required="" type="text"/>
+<label data-i18n="email">Email</label>
+<input id="profileEmail" readonly="" type="email"/>
+<label data-i18n="address">Address</label>
+<input id="profileAddress" required="" type="text"/>
+<label data-i18n="mobile">Mobile</label>
+<input id="profileMobile" required="" type="tel"/>
+<label data-i18n="new_password">New Password</label>
+<input id="profilePassword" type="password"/>
+<div class="profile-actions">
+<button class="primary" id="profileEditBtn" type="button">Save</button>
+<button class="delete-account-btn" id="deleteAccountBtn" type="button">Delete Account</button>
+</div></form>
+<p class="message" id="profileMessage"></p>
+</section>
+<div class="account-delete-modal" id="deleteAccountModal" hidden aria-hidden="true">
+  <div class="account-delete-backdrop" data-delete-close></div>
+  <section class="account-delete-dialog" role="dialog" aria-modal="true" aria-labelledby="deleteAccountTitle">
+    <button class="account-delete-x" type="button" data-delete-close aria-label="Close">×</button>
+    <div id="deletePasswordStep">
+      <span class="delete-kicker">ACCOUNT DELETION</span>
+      <h2 id="deleteAccountTitle">Delete your account?</h2>
+      <p>This permanently deletes your SuvarnSetu account, profile, loans, receipts, customers, history and cloud backups.</p>
+      <button class="backup-before-delete" id="deleteBackupBtn" type="button">Download Backup Before Delete</button>
+      <label class="delete-password-label" for="deleteAccountPassword">Re-enter your password</label>
+      <div class="delete-password-wrap"><input id="deleteAccountPassword" type="password" autocomplete="current-password" placeholder="Current password"/><button id="deletePasswordToggle" type="button" aria-label="Show or hide password">Show</button></div>
+      <p class="message delete-account-message" id="deleteAccountMessage"></p>
+      <div class="delete-modal-actions"><button type="button" data-delete-close>Cancel</button><button class="delete-continue" id="deleteContinueBtn" type="button">Continue</button></div>
+    </div>
+    <div id="deleteFinalStep" hidden>
+      <span class="delete-kicker">FINAL CONFIRMATION</span>
+      <h2>Delete permanently?</h2>
+      <p><strong>This cannot be undone.</strong> Your account and all synced business data will be permanently removed.</p>
+      <p class="delete-final-email" id="deleteFinalEmail"></p>
+      <p class="message delete-account-message" id="deleteFinalMessage"></p>
+      <div class="delete-modal-actions"><button id="deleteBackBtn" type="button">Back</button><button class="delete-final-btn" id="deleteFinalBtn" type="button">Delete My Account</button></div>
+    </div>
+  </section>
+</div>
+<section class="card workspace-tools"><h2>Business management</h2><div class="workspace-links"><a href="loans.html#backup">Download business backup</a><a href="loans.html#restore">Restore backup</a><a href="loans.html#export">Export CSV</a></div><h3>Record series</h3><p>CAL-C / CAL-R · Calculator records</p><p>LN-C / LN / LN-R · Loan records</p><p>PAY-R · Payment receipt</p><p>CLS-R · Closure receipt</p></section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0" crossorigin="anonymous"></script>
+<script src="js/supabase-config.js?v=14.1.0"></script>
+<script src="js/cloud.js?v=14.1.0"></script>
+<script src="js/storage.js?v=14.1.0"></script>
+<script src="js/validation.js?v=14.1.0"></script>
+<script src="js/auth.js?v=14.1.0"></script>
+<script src="js/receipt.js?v=14.1.0"></script>
+<script src="js/dashboard.js?v=14.1.0"></script>
+<script src="js/visual.js?v=14.1.1"></script>
+<script src="js/locale12.js?v=14.1.0"></script><script src="js/urban.js?v=14.1.0"></script><script src="js/final.js?v=14.1.0"></script></body>
+</html>
