@@ -64,6 +64,28 @@ SuvarnSetu/
 └── sitemap.xml
 ```
 
+
+
+## Screenshots
+
+### Dashboard
+![SuvarnSetu Dashboard](assets/screenshots/dashboard.webp)
+
+### Loan Workspace
+![SuvarnSetu Loans](assets/screenshots/loans.webp)
+
+### Interest Calculator
+![SuvarnSetu Interest Calculator](assets/screenshots/calculator.webp)
+
+### History & Records
+![SuvarnSetu History](assets/screenshots/history.webp)
+
+### Profile & Account Settings
+![SuvarnSetu Profile](assets/screenshots/profile-safe.jpg)
+
+> Demo values are used in the profile screenshot. Personal contact details are intentionally hidden for privacy.
+
+
 ## Live Application
 
 **https://suvarnsetu.netlify.app/**
