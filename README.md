@@ -69,16 +69,16 @@ SuvarnSetu/
 ## Screenshots
 
 ### Dashboard
-![SuvarnSetu Dashboard](assets/screenshots/dashboard.webp)
+![SuvarnSetu Dashboard](assets/screenshots/dashboard.jpg)
 
 ### Loan Workspace
-![SuvarnSetu Loans](assets/screenshots/loans.webp)
+![SuvarnSetu Loans](assets/screenshots/loans.jpg)
 
 ### Interest Calculator
-![SuvarnSetu Interest Calculator](assets/screenshots/calculator.webp)
+![SuvarnSetu Interest Calculator](assets/screenshots/calculator.jpg)
 
 ### History & Records
-![SuvarnSetu History](assets/screenshots/history.webp)
+![SuvarnSetu History](assets/screenshots/history.jpg)
 
 ### Profile & Account Settings
 ![SuvarnSetu Profile](assets/screenshots/profile-safe.jpg)
