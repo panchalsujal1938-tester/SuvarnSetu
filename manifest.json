@@ -1,0 +1,10 @@
+{
+  "name": "SuvarnSetu - Digital Interest & Loan Management",
+  "short_name": "SuvarnSetu",
+  "start_url": "login.html",
+  "display": "standalone",
+  "background_color": "#f2f5f7",
+  "theme_color": "#0e7490",
+  "description": "SuvarnSetu by Sujal Jewellers is a secure digital interest and loan management app for jewellers.",
+  "icons": []
+}
